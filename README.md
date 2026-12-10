@@ -9,14 +9,16 @@ Software applications, AI agents, and remotely operated autonomous or robotic sy
 | Repository | Scope |
 | --- | --- |
 | [`secp256k1-quantum-lean4`](https://github.com/teygu/secp256k1-quantum-lean4) | Full 256-bit `secp256k1` quantum resource bounds, high-noise GPU post-processing, zero-entanglement `2` to `13` machine fleets, IACR ePrint PDF, and `14/14` zero-axiom Lean 4.35.0 proofs. |
-| [`teygu-connectors`](https://github.com/teygu/teygu-connectors) | Zero-dependency Pure Rust (`Axum`), `Node.js` (`Express` + built-in single-chunk BLAKE3 & Ed25519), `Java 17` (`Spring Boot`), and `Nginx` Shadow Mode templates plus the OpenAPI 3.1 contract. |
+| [`teygu-connectors`](https://github.com/teygu/teygu-connectors) | Zero-dependency Pure Rust (`Axum` & `robotics_teleop_enforcer.rs`), `Node.js` (`Express` + built-in single-chunk BLAKE3 & Ed25519), `Java 17` (`Spring Boot`), and `Nginx` Shadow Mode templates plus the OpenAPI 3.1 contract. |
 | [`enforcer-mcp-profiles`](https://github.com/teygu/enforcer-mcp-profiles) | Ed25519 release-signature verification for `teygu-enforcer` (`macOS arm64`, `Linux x86_64`, `Windows x86_64`), reference `mcp-wrap` firewall profiles, and synthetic attack vectors. |
 
 ## Core Architecture
 
-- **Keyless Execution Gateway (`teygu-enforcer`):** Wraps local MCP servers (`Claude Desktop`, `Cursor`, `Windsurf`, `Antigravity`) in one command (`teygu-enforcer mcp-wrap`) or runs as an enterprise HTTP, MCP, and EVM signer gateway. Secrets stay encrypted (`ChaCha20-Poly1305`) inside the vault and are wiped from memory after use (`Zeroize`).
-- **Linear Single-Use Permits (`teygu-shield` + `teygu-witness`):** Every permit is bound to actor, session, payload hash, audience, and expiry, then consumed atomically once in SQLite (`verify_and_consume_once`). Replaying a permit or modifying a single byte of the payload fails closed.
-- **Quantum-Agile Cryptography:** Receipts and partner envelopes combine classical `Ed25519` / `X25519` with post-quantum `NIST FIPS 204 ML-DSA-65` and `NIST FIPS 203 ML-KEM-768`.
+- **Keyless Execution Gateway (`teygu-enforcer`):** Wraps local MCP servers (`Claude Desktop`, `Cursor`, `Windsurf`, `Antigravity`) in one command (`teygu-enforcer mcp-wrap`) or runs as an enterprise HTTP, MCP, and EVM signer gateway. Secrets stay encrypted (`ChaCha20-Poly1305`) inside the vault, are wiped from memory after use (`Zeroize`), and leaked tokens are redacted from outputs.
+- **Multi-Agent Transitive Taint & Edge Robotics Lock:** Tracks taint across separate agents via `trace_id` (such as a reader or vision agent poisoning an execution or actuator agent), compiles to a `<16 MB` zero-panic Pure Rust edge binary with 24/7 firmware Merkle sealing (`LiveSentinel`), and enforces hard parameter caps (`robotics.teleop_actuate`, `torque_nm <= 40`) before actuation.
+- **Finance, Payments & Institutional Crypto Controls:** Combines `Z3` independent balance reconciliation, cumulative sliding-window velocity caps (anti-smurfing), pre-sign raw EVM transaction X-Ray decoding (`1.83 us`), and scoped single-account quarantine that halts only the breached flow while clean traffic continues.
+- **Linear Single-Use Permits & Air-Gapped Witness (`teygu-shield` + `teygu-witness`):** Every permit is bound to actor, session, payload hash, audience, and expiry, then consumed atomically once in SQLite (`verify_and_consume_once`). Air-gapped deployments run completely offline with zero external telemetry, root log-deletion detection on the independent Witness server, and standard `CEF` SIEM alert streaming.
+- **Quantum-Agile Cryptography:** Receipts and single-use teleop/partner envelopes combine classical `Ed25519` / `X25519` with post-quantum `NIST FIPS 204 ML-DSA-65` and `NIST FIPS 203 ML-KEM-768`.
 - **Machine-Checked Proofs:** Both the decision-kernel invariants and the public `secp256k1` quantum resource models are checked mechanically in Lean 4.35.0 with zero axioms (`0 sorryAx`, `0 Classical.choice`, `0 propext`, `0 Quot.sound`).
 
 ## Links
