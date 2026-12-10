@@ -1,0 +1,28 @@
+# TEYGU
+
+Independent execution and AI security boundary, built in Ankara, Türkiye.
+
+Applications, databases, and AI agents should not hold raw signing keys or decide on their own when money moves or production code executes. TEYGU places a standalone Pure Rust verification layer outside the application process. Sensitive calls require a content-bound, single-use permit backed by dual signatures (`Ed25519 + NIST FIPS 204 ML-DSA-65`) and an independent audit server (`teygu-witness`). Without a valid permit, the protected action does not run.
+
+## Public Repositories
+
+| Repository | Scope |
+| --- | --- |
+| [`secp256k1-quantum-lean4`](https://github.com/teygu/secp256k1-quantum-lean4) | Full 256-bit `secp256k1` quantum resource bounds, high-noise GPU post-processing, zero-entanglement `2` to `13` machine fleets, IACR ePrint PDF, and `14/14` zero-axiom Lean 4.35.0 proofs. |
+| [`teygu-connectors`](https://github.com/teygu/teygu-connectors) | Zero-dependency Pure Rust (`Axum`), `Node.js` (`Express` + built-in single-chunk BLAKE3 & Ed25519), `Java 17` (`Spring Boot`), and `Nginx` Shadow Mode templates plus the OpenAPI 3.1 contract. |
+| [`enforcer-mcp-profiles`](https://github.com/teygu/enforcer-mcp-profiles) | Ed25519 release-signature verification for `teygu-enforcer` (`macOS arm64`, `Linux x86_64`, `Windows x86_64`), reference `mcp-wrap` firewall profiles, and synthetic attack vectors. |
+
+## Core Architecture
+
+- **Keyless Execution Gateway (`teygu-enforcer`):** Wraps local MCP servers (`Claude Desktop`, `Cursor`, `Windsurf`, `Antigravity`) in one command (`teygu-enforcer mcp-wrap`) or runs as an enterprise HTTP, MCP, and EVM signer gateway. Secrets stay encrypted (`ChaCha20-Poly1305`) inside the vault and are wiped from memory after use (`Zeroize`).
+- **Linear Single-Use Permits (`teygu-shield` + `teygu-witness`):** Every permit is bound to actor, session, payload hash, audience, and expiry, then consumed atomically once in SQLite (`verify_and_consume_once`). Replaying a permit or modifying a single byte of the payload fails closed.
+- **Quantum-Agile Cryptography:** Receipts and partner envelopes combine classical `Ed25519` / `X25519` with post-quantum `NIST FIPS 204 ML-DSA-65` and `NIST FIPS 203 ML-KEM-768`.
+- **Machine-Checked Proofs:** Both the decision-kernel invariants and the public `secp256k1` quantum resource models are checked mechanically in Lean 4.35.0 with zero axioms (`0 sorryAx`, `0 Classical.choice`, `0 propext`, `0 Quot.sound`).
+
+## Links
+
+- Website: [teygu.com/en](https://teygu.com/en/)
+- Live Browser Sandbox (no signup, synthetic data): [teygu.com/en/trial](https://teygu.com/en/trial)
+- Security Research: [teygu.com/en/research](https://teygu.com/en/research)
+- Enforcer Download Portal: [api.teygu.com/api/customer/enforcer/portal?lang=en](https://api.teygu.com/api/customer/enforcer/portal?lang=en)
+- Contact: `info@teygu.com`
