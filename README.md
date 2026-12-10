@@ -1,8 +1,8 @@
 # TEYGU
 
-Independent execution and AI security boundary, built in Ankara, Türkiye.
+**The independent safety lock for every autonomous system.** Built in Ankara, Türkiye.
 
-Applications, databases, and AI agents should not hold raw signing keys or decide on their own when money moves or production code executes. TEYGU places a standalone Pure Rust verification layer outside the application process. Sensitive calls require a content-bound, single-use permit backed by dual signatures (`Ed25519 + NIST FIPS 204 ML-DSA-65`) and an independent audit server (`teygu-witness`). Without a valid permit, the protected action does not run.
+Software applications, AI agents, and remotely operated autonomous or robotic systems should not hold raw signing keys or decide on their own when money moves, production code changes, or physical actuators run. TEYGU places a standalone Pure Rust verification layer outside the executing system. Sensitive commands require a content-bound, single-use permit backed by dual signatures (`Ed25519 + NIST FIPS 204 ML-DSA-65`) and an independent audit server (`teygu-witness`). Without a valid permit, the protected action does not run.
 
 ## Public Repositories
 
