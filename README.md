@@ -8,7 +8,7 @@ Software applications, AI agents, and remotely operated autonomous or robotic sy
 
 | Repository | Scope |
 | --- | --- |
-| [`secp256k1-quantum-lean4`](https://github.com/teygu/secp256k1-quantum-lean4) | Full 256-bit `secp256k1` quantum resource bounds, high-noise GPU post-processing, zero-entanglement `2` to `13` machine fleets, IACR ePrint PDF, and `14/14` zero-axiom Lean 4.35.0 proofs. |
+| [`secp256k1-quantum-lean4`](https://github.com/teygu/secp256k1-quantum-lean4) | Sub-800 logical-qubit `secp256k1` resource estimates, high-noise GPU post-processing, 2-to-13-node coordinator simulation, preprint PDF, and `14/14` zero-axiom Lean 4.35.0 proofs. |
 | [`teygu-connectors`](https://github.com/teygu/teygu-connectors) | Zero-dependency Pure Rust (`Axum` & `robotics_teleop_enforcer.rs`), `Node.js` (`Express` + built-in single-chunk BLAKE3 & Ed25519), `Java 17` (`Spring Boot`), and `Nginx` Shadow Mode templates plus the OpenAPI 3.1 contract. |
 | [`enforcer-mcp-profiles`](https://github.com/teygu/enforcer-mcp-profiles) | Ed25519 release-signature verification for `teygu-enforcer` (`macOS arm64`, `Linux x86_64`, `Windows x86_64`), reference `mcp-wrap` firewall profiles, and synthetic attack vectors. |
 
@@ -20,11 +20,13 @@ Software applications, AI agents, and remotely operated autonomous or robotic sy
 - **Linear Single-Use Permits & Air-Gapped Witness (`teygu-shield` + `teygu-witness`):** Every permit is bound to actor, session, payload hash, audience, and expiry, dual-signed with `Ed25519 + NIST FIPS 204 ML-DSA-65` by both Shield and the detached Witness, and consumed atomically once in SQLite (`verify_and_consume_once_hybrid`). Air-gapped deployments run completely offline with zero external telemetry, root log-deletion detection on the independent Witness server, and standard `CEF` SIEM alert streaming.
 - **End-to-End Post-Quantum Cryptography (`require_pq_strict`):** Single-use execution permits (`ExecutionPermit`), detached witness receipts (`WitnessReceipt`), release and firmware seals (`seal-release --pq-pubkey-b64`), human `Step-Up` approvals, offline `unlock` / `mode-downgrade` / `hold-release` overrides, execution receipts, and single-use teleop or partner envelopes combine classical `Ed25519` / `X25519` with `NIST FIPS 204 ML-DSA-65` and `NIST FIPS 203 ML-KEM-768`. Setting `require_pq_strict: true` rejects classical-only fallback across every surface (verified by the `101/101` `D1-D19` attack gauntlet).
 - **Machine-Checked Proofs:** Both the decision-kernel invariants and the public `secp256k1` quantum resource models are checked mechanically in Lean 4.35.0 with zero axioms (`0 sorryAx`, `0 Classical.choice`, `0 propext`, `0 Quot.sound`).
+- **Modular Quantum Controller IP (`Patent Application TR 2026/023744`):** Island-level error correction and selective pulse gating architecture between the syndrome decoder and pulse driver for neutral-atom (AOD) and superconducting (FPGA/microwave) processors, allowing independent islands to continue while a dirty island runs bounded local recovery (`37/37` software tests, `96/96` gating scenarios, `10/10` zero-axiom Lean 4 theorems; physical controller validation and full SDK shared under mutual NDA).
 
 ## Links
 
 - Website: [teygu.com/en](https://teygu.com/en/)
 - Live Browser Sandbox (no signup, synthetic data): [teygu.com/en/trial](https://teygu.com/en/trial)
+- Quantum Control IP (OEM & Investors): [teygu.com/en/quantum](https://teygu.com/en/quantum)
 - Security Research: [teygu.com/en/research](https://teygu.com/en/research)
 - Enforcer Download Portal: [api.teygu.com/api/customer/enforcer/portal?lang=en](https://api.teygu.com/api/customer/enforcer/portal?lang=en)
 - Contact: `info@teygu.com`
