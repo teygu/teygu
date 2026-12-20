@@ -19,11 +19,21 @@ To enforce this boundary, restrict direct access to the destination and its cred
 | [enforcer-mcp-profiles](https://github.com/teygu/enforcer-mcp-profiles) | Configuration examples and signed release metadata for the licensed Linux x86_64 pilot. |
 | [`secp256k1-quantum-lean4`](https://github.com/teygu/secp256k1-quantum-lean4) | Sub-800 logical-qubit `secp256k1` resource estimates, high-noise GPU post-processing, 2-to-13-node coordinator simulation, preprint PDF, and `14/14` zero-axiom Lean 4.35.0 proofs. |
 
-## What we tested
+## Payment validation · 20 December 2026
+
+[English report](https://teygu.com/en/validation) · [Türkçe sonuçlar](https://teygu.com/dogrulama) · [24 intervals (CSV)](validation/payments-2026-12-20.csv) · [Test report (PDF)](https://teygu.com/TEYGU-Payment-Test.pdf)
+
+In a one-hour synthetic test, two gateways posted 49,800 approved payments to a local SQLite ledger. Balances matched after every interval. The target rejected all 24 requests whose amounts increased by one kuruş after approval. A separate concurrency test sent the same order through both gateways at once. It posted once in each of three runs.
+
+The two gateways shared a process on one Mac. Approval and posting ran in separate processes. Each interval lasted 150 seconds. Response times cover HTTP dispatch through reading the response body, in microseconds. At the highest scheduled rate (32 requests/s), p99 was 168.638 ms. The highest interval p99 was 255.7 ms, rounded. Other builds ran on the host early in the test.
+
+This internal run compressed a synthetic daily profile into one hour. A continuous 24-hour test, production capacity, physical HSMs and bank acceptance remain outside its scope.
+
+## Other verification
 
 - [Payment tests](https://teygu.com/en/solutions#banking-proof) passed 18 of 18 cases against TigerBeetle v0.18.1 in a controlled environment with synthetic payments.
 - [Independent authorization prototype](https://teygu.com/en/shield#protection-scope) ran eight scenarios three times across three Linux virtual machines. The target ledgers recorded the nine authorized payments and no unauthorized or duplicate transfers in those runs. The prototype requires separate controls at the destination.
-- The engineering test suite covers 424 Rust tests, 101 attack scenarios and nine Lean 4 theorems about the decision kernel. These results apply to the tested configurations and modeled properties.
+- The engineering test suite covers 434 Rust tests, 101 attack scenarios and nine Lean 4 theorems about the decision kernel. These results apply to the tested configurations and modeled properties.
 
 ## Research
 
