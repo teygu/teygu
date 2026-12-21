@@ -33,11 +33,11 @@ This internal run compressed a synthetic daily profile into one hour. A continuo
 
 - [Payment tests](https://teygu.com/en/solutions#banking-proof) passed 18 of 18 cases against TigerBeetle v0.18.1 in a controlled environment with synthetic payments.
 - [Independent authorization prototype](https://teygu.com/en/shield#protection-scope) ran eight scenarios three times across three Linux virtual machines. The target ledgers recorded the nine authorized payments and no unauthorized or duplicate transfers in those runs. The prototype requires separate controls at the destination.
-- On 21 December 2026, the engineering team ran 444 Rust tests (337 Shield and 107 Platform), 101 attack scenarios and nine Lean 4 proofs about the decision kernel. These results apply to the tested configurations and modeled properties.
+- On 21 December 2026, the engineering team ran 451 Rust tests (344 Shield and 107 Platform), 101 attack scenarios and nine Lean 4 proofs about the decision kernel. These results apply to the tested configurations and modeled properties.
 
 ## Security update · 21 December 2026
 
-[Release 2026122101](https://github.com/teygu/enforcer-mcp-profiles#verify-a-pilot-download) updates MCP handling, credential destinations, batch payment review and offline reconciliation. Existing installations require an upgrade. Current v1 licenses, the production release manifest and website deployment permits use Ed25519. The hybrid verification tests cover a separate configuration.
+[Release 2026122102](https://github.com/teygu/enforcer-mcp-profiles#verify-a-pilot-download) requires single-use approval through a pending hold and binds the idempotency key to the signed digest. The Linux pilot includes both the gateway and the independent settlement service. A two-node synthetic test checked replay rejection and account risk propagation. A separate test interrupted the caller after authorization, checked for a single posting and submitted a new payment. Existing installations require an upgrade. Current v1 licenses, the production release manifest and website deployment permits use Ed25519. The hybrid verification tests cover a separate configuration.
 
 ## Research
 
